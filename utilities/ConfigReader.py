@@ -8,7 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Load the .env file
 ENV_FILE = PROJECT_ROOT / ".env"
-load_dotenv(ENV_FILE)
+load_dotenv(ENV_FILE, override=True)
 
 
 class ConfigReader:
@@ -18,8 +18,9 @@ class ConfigReader:
         return os.getenv("URL")
 
     @staticmethod
-    def get_browser():
-        return os.getenv("BROWSER", "chrome").lower()
+    def get_browsers():
+        browsers = os.getenv("BROWSER", "chrome")
+        return [browser.strip().lower() for browser in browsers.split(",")]
 
     @staticmethod
     def get_login_title():
